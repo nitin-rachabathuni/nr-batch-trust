@@ -1,0 +1,227 @@
+{
+  "brand": {
+    "name": "NR Trust Lab",
+    "short": "NR",
+    "tagline": "Every batch, independently verified",
+    "owner": "Nitin Rachabathuni",
+    "disclaimer": "Portfolio demo only. NR Trust Lab is not affiliated with Tata 1mg, Trustified, Eurofins, or Unbox Health. Product names and batch results are aggregated from publicly published third-party certifications for demonstration of UX."
+  },
+  "products": [
+    {
+      "id": "creatine",
+      "name": "Micronised Creatine Monohydrate",
+      "category": "Creatine",
+      "form": "Powder",
+      "labelClaims": [
+        { "label": "Creatine monohydrate", "value": "Micronised form" },
+        { "label": "Typical serving context", "value": "Sports nutrition" }
+      ],
+      "unboxNote": "Related Tata 1mg creatine SKUs are publicly discussed by independent raters; this certificate uses Trustified’s published batch TMG25167.",
+      "image": "/assets/products/creatine.jpg",
+      "imageHue": 168,
+      "batches": [
+        {
+          "batchNo": "TMG25167",
+          "mfg": "08/2025",
+          "exp": "01/2027",
+          "published": "30 Jan 2026",
+          "lab": "Eurofins",
+          "status": "passed",
+          "sourceUrl": "https://www.trustified.in/passandfail/tata1mgcreatine",
+          "sourceName": "Trustified",
+          "highlights": [
+            { "title": "Macro accuracy", "result": "Within published certification checks", "tone": "pass" },
+            { "title": "Aflatoxins (B1, B2, G1, G2, M1)", "result": "< 0.5 μg/kg (LOQ 0.5 μg/kg)", "tone": "pass" },
+            { "title": "Pesticides", "result": "Not detected / below safe LOQ", "tone": "pass" },
+            { "title": "Heavy metals panel", "result": "Reviewed in third-party report (see source)", "tone": "info" }
+          ],
+          "panels": [
+            {
+              "name": "Contaminant screen",
+              "rows": [
+                { "test": "Aflatoxins (B1/B2/G1/G2/M1)", "method": "LOQ 0.5 μg/kg", "result": "< 0.5 μg/kg", "verdict": "Pass" },
+                { "test": "Pesticides", "method": "Multi-residue screen", "result": "ND / below LOQ", "verdict": "Pass" },
+                { "test": "Heavy metals", "method": "Third-party panel", "result": "Within report limits", "verdict": "Pass" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "omega3",
+      "name": "4–7X Strength Omega 3",
+      "category": "Fish Oil",
+      "form": "Softgels",
+      "labelClaims": [
+        { "label": "Category", "value": "Fish oil / Omega-3" },
+        { "label": "Unbox Health context", "value": "Salmon Omega-3 SKUs rated A (claims ~180 mg EPA / 120 mg DHA per capsule on related SKU)" }
+      ],
+      "unboxNote": "Unbox Health independently rated Tata 1mg Salmon Omega-3 as A for label accuracy context. Batch certificate below is Trustified TMG25286.",
+      "image": "/assets/products/omega3.jpg",
+      "imageHue": 200,
+      "batches": [
+        {
+          "batchNo": "TMG25286",
+          "mfg": "11/2025",
+          "exp": "04/2027",
+          "published": "14 April 2026",
+          "lab": "Eurofins",
+          "status": "passed",
+          "sourceUrl": "https://www.trustified.in/passandfail/tata1mgomega3",
+          "sourceName": "Trustified",
+          "highlights": [
+            { "title": "Rancidity (Kreis test)", "result": "Negative", "tone": "pass" },
+            { "title": "Pesticides", "result": "ND / below LOQ", "tone": "pass" },
+            { "title": "Heavy metals panel", "result": "Reviewed in third-party report (see source)", "tone": "info" },
+            { "title": "Macro accuracy", "result": "Certified checks published", "tone": "pass" }
+          ],
+          "panels": [
+            {
+              "name": "Oil quality & safety",
+              "rows": [
+                { "test": "Rancidity (Kreis)", "method": "Qualitative", "result": "Negative", "verdict": "Pass" },
+                { "test": "Pesticides", "method": "Multi-residue screen", "result": "ND / below LOQ", "verdict": "Pass" },
+                { "test": "Heavy metals", "method": "Third-party panel", "result": "Within report limits", "verdict": "Pass" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whey",
+      "name": "Ultra Clean Whey Protein",
+      "category": "Whey Protein",
+      "form": "Powder (dairy)",
+      "labelClaims": [
+        { "label": "Category", "value": "Whey protein powder (dairy based)" },
+        { "label": "Spiking screens", "value": "Amino + melamine checks published" }
+      ],
+      "unboxNote": "Certificate facts from Trustified public report for batch NHPR25513.",
+      "image": "/assets/products/whey.jpg",
+      "imageHue": 145,
+      "batches": [
+        {
+          "batchNo": "NHPR25513",
+          "mfg": "Jul 2025",
+          "exp": "Dec 2026",
+          "published": "23 September 2025",
+          "lab": "Eurofins",
+          "status": "passed",
+          "sourceUrl": "https://www.trustified.in/passandfail/tata1mgcleanwhey",
+          "sourceName": "Trustified",
+          "highlights": [
+            { "title": "Amino spiking", "result": "No amino spiking found", "tone": "pass" },
+            { "title": "Melamine", "result": "< 0.1 mg/kg (LOQ 0.5 mg/kg)", "tone": "pass" },
+            { "title": "Non-protein nitrogen", "result": "BLQ (LOQ 100/kg)", "tone": "pass" },
+            { "title": "Aflatoxins", "result": "< 0.5 μg/kg", "tone": "pass" }
+          ],
+          "panels": [
+            {
+              "name": "Protein integrity",
+              "rows": [
+                { "test": "Amino spiking", "method": "ASIS amino profile", "result": "Not found", "verdict": "Pass" },
+                { "test": "Melamine", "method": "LOQ 0.5 mg/kg", "result": "< 0.1 mg/kg", "verdict": "Pass" },
+                { "test": "Non-protein nitrogen", "method": "LOQ 100/kg", "result": "BLQ", "verdict": "Pass" }
+              ]
+            },
+            {
+              "name": "Contaminant screen",
+              "rows": [
+                { "test": "Aflatoxins (B1/B2/G1/G2/M1)", "method": "LOQ 0.5 μg/kg", "result": "< 0.5 μg/kg", "verdict": "Pass" },
+                { "test": "Pesticides", "method": "Multi-residue screen", "result": "ND / below LOQ", "verdict": "Pass" },
+                { "test": "Heavy metals", "method": "Third-party panel", "result": "Within report limits", "verdict": "Pass" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calcium-d3",
+      "name": "Calcium + Vitamin D3",
+      "category": "Vitamins & Minerals",
+      "form": "Tablets",
+      "labelClaims": [
+        { "label": "Unbox Health related claims", "value": "~250 mg Ca, 5 mcg Vit-D, 27.5 mcg Vit-K2, 100 mg Mg, 5 mg Zn (Advanced tablets SKU)" },
+        { "label": "Unbox rating (related SKU)", "value": "C — publicly published" }
+      ],
+      "unboxNote": "Unbox Health rated a related Calcium + D3 Advanced tablets SKU as C. Trustified batch TMG24035 is marked Expired on their listing.",
+      "image": "/assets/products/calcium.jpg",
+      "imageHue": 35,
+      "batches": [
+        {
+          "batchNo": "TMG24035",
+          "mfg": "06/2024",
+          "exp": "11/2025",
+          "published": "16 Oct 2024",
+          "lab": "Eurofins",
+          "status": "expired",
+          "sourceUrl": "https://www.trustified.in/passandfail/tata1mgvitaminc",
+          "sourceName": "Trustified",
+          "highlights": [
+            { "title": "Certification status", "result": "Marked Expired on Trustified", "tone": "warn" },
+            { "title": "Lab", "result": "Eurofins (historical report)", "tone": "info" },
+            { "title": "Mfg / Exp", "result": "06/2024 → 11/2025", "tone": "info" },
+            { "title": "Independent context", "result": "See Unbox Health related SKU rating", "tone": "info" }
+          ],
+          "panels": [
+            {
+              "name": "Report lifecycle",
+              "rows": [
+                { "test": "Trustified status", "method": "Public listing", "result": "Expired", "verdict": "Expired" },
+                { "test": "Testing lab", "method": "Third-party", "result": "Eurofins", "verdict": "Recorded" },
+                { "test": "Published", "method": "Public COA page", "result": "16 Oct 2024", "verdict": "Recorded" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "process": [
+    {
+      "step": "01",
+      "title": "Independent lab",
+      "copy": "Batches are screened at accredited third-party labs such as Eurofins — not an in-house rubber stamp.",
+      "image": "/assets/process/microscope.jpg"
+    },
+    {
+      "step": "02",
+      "title": "Assay & contaminants",
+      "copy": "Macro accuracy, heavy metals, aflatoxins, pesticides, and category-specific checks (e.g. rancidity, amino spiking).",
+      "image": "/assets/process/assay.jpg"
+    },
+    {
+      "step": "03",
+      "title": "Public certificate",
+      "copy": "Results are published with batch number, dates, and lab identity so anyone can verify the bottle in their hand.",
+      "image": "/assets/process/certificate.jpg"
+    }
+  ],
+  "gallery": [
+    { "src": "/assets/hero/lab-bench.jpg", "alt": "Laboratory bench with glassware" },
+    { "src": "/assets/hero/supplements.jpg", "alt": "Supplement capsules arranged on a surface" },
+    { "src": "/assets/hero/capsules-hd.jpg", "alt": "Close-up of pharmaceutical capsules" },
+    { "src": "/assets/process/microscope.jpg", "alt": "Scientist using a microscope" },
+    { "src": "/assets/process/assay.jpg", "alt": "Lab assay and pipette work" }
+  ],
+  "sources": [
+    {
+      "name": "Trustified Pass/Fail",
+      "url": "https://www.trustified.in/passandfail",
+      "note": "Primary batch certificates used in this demo"
+    },
+    {
+      "name": "Unbox Health — Tata 1mg",
+      "url": "https://www.unboxhealth.in/explore/brand-list/tata-1mg/b97ca6cf-fe7f-4451-976b-574b0399bf4a",
+      "note": "Independent label-accuracy ratings for related SKUs"
+    },
+    {
+      "name": "1mg — Every batch tested (UX reference)",
+      "url": "https://www.1mg.com/information/every-batch-tested-report",
+      "note": "Flow inspiration only; not affiliated"
+    }
+  ]
+}

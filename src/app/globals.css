@@ -1,15 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NR Trust Lab — Every Batch Verified</title>
-  <meta name="description" content="Look up independent batch certificates for wellness products. Demo by Nitin Rachabathuni." />
-  <meta name="theme-color" content="#053F37" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
+
     :root {
       --ink: #06251f;
       --ink-soft: #2a4a43;
@@ -31,8 +20,8 @@
       --max: 1120px;
       --nav-h: 68px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --display: "Fraunces", Georgia, serif;
-      --sans: "Sora", system-ui, sans-serif;
+      --display: var(--font-display), "Fraunces", Georgia, serif;
+      --sans: var(--font-sans), "Sora", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -629,408 +618,67 @@
         transition-duration: 0.01ms !important;
       }
     }
-  </style>
-</head>
-<body>
-  <div class="atmosphere" aria-hidden="true"></div>
+  
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#">
-        <span class="brand-mark" aria-hidden="true">NR</span>
-        <span class="brand-text">
-          <strong>NR Trust Lab</strong>
-          <span>Nitin Rachabathuni</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#lookup">Lookup</a>
-        <a href="#process">How we verify</a>
-        <a href="#sources">Sources</a>
-      </nav>
-      <a class="nav-cta" href="#lookup">Look up batch</a>
-    </div>
-  </header>
+.faq-block {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.65);
+  padding: 0.95rem 1.05rem;
+}
+.faq-item h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+  color: var(--teal-deep);
+}
+.faq-item p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
 
-  <main class="wrap">
-    <header class="hero-bleed" aria-label="NR Trust Lab">
-      <div class="hero-bleed-media">
-        <img
-          src="./assets/hero/supplements.jpg"
-          alt="HD close-up of wellness capsules and supplements"
-          width="2400"
-          height="1600"
-          fetchpriority="high"
-        />
-      </div>
-      <div class="hero-bleed-content">
-        <p class="hero-brand-line">NR Trust Lab</p>
-        <p class="kicker">Independent batch certificates</p>
-        <h1>Every batch, verified in the open</h1>
-        <p class="lead">
-          Find the certificate for the product in your hand — real public lab results, presented with clarity.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#lookup">Look up your batch</a>
-          <a class="btn btn-ghost" href="#process">See the process</a>
-        </div>
-      </div>
-      <div class="seal-float" aria-hidden="true">
-        <img src="./assets/graphics/seal.svg" alt="" width="200" height="200" />
-      </div>
-    </header>
-
-    <div class="visual-strip" id="visualStrip" aria-label="Lab and product visuals"></div>
-
-    <section id="lookup" aria-labelledby="lookup-title">
-      <div class="sec-head">
-        <h2 id="lookup-title">Look up a certificate</h2>
-        <p>Select a product, then its published batch number. Certificates use publicly listed third-party results.</p>
-      </div>
-
-      <div class="studio">
-        <div class="studio-steps" aria-hidden="true">
-          <div class="studio-step active" id="step1">1 · Product</div>
-          <div class="studio-step" id="step2">2 · Batch</div>
-          <div class="studio-step" id="step3">3 · Certificate</div>
-        </div>
-        <div class="studio-body">
-          <div class="search-row">
-            <label class="visually-hidden" for="productSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search products</label>
-            <input id="productSearch" type="search" placeholder="Search products (creatine, omega, whey…)" autocomplete="off" />
-          </div>
-          <div class="product-grid" id="productGrid" role="listbox" aria-label="Products"></div>
-
-          <div class="batch-panel" id="batchPanel">
-            <h3>Select batch number</h3>
-            <div class="batch-chips" id="batchChips" role="listbox" aria-label="Batch numbers"></div>
-            <div class="lookup-actions">
-              <button class="btn btn-primary" type="button" id="viewCertBtn" disabled>View certificate</button>
-              <span class="hint" id="lookupHint">Choose a product to continue</span>
-            </div>
-          </div>
-
-          <article class="certificate" id="certificate" aria-live="polite"></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="process" aria-labelledby="process-title">
-      <div class="sec-head">
-        <h2 id="process-title">How verification works</h2>
-        <p>A simple path from bottle to public proof — inspired by every-batch-tested flows, redesigned for clarity.</p>
-      </div>
-      <div class="process" id="processGrid"></div>
-    </section>
-
-    <section id="sources" aria-labelledby="sources-title">
-      <div class="sec-head">
-        <h2 id="sources-title">Data sources</h2>
-        <p>This demo aggregates publicly published certifications. Always verify on the original report page.</p>
-      </div>
-      <div class="sources" id="sourcesList"></div>
-      <p class="disclaimer" id="disclaimer"></p>
-    </section>
-
-    <footer>
-      <p>© <span id="year"></span> Nitin Rachabathuni · NR Trust Lab demo</p>
-      <p>
-        Photos: Unsplash &amp; Pexels ·
-        <a href="https://nitin-rachabathuni.com" target="_blank" rel="noopener">nitin-rachabathuni.com</a>
-        ·
-        <a href="mailto:nitin.rachabathuni@gmail.com">nitin.rachabathuni@gmail.com</a>
-      </p>
-    </footer>
-  </main>
-
-  <script>
-    (function () {
-      const state = {
-        catalog: null,
-        productId: null,
-        batchNo: null,
-      };
-
-      const els = {
-        productGrid: document.getElementById("productGrid"),
-        productSearch: document.getElementById("productSearch"),
-        batchPanel: document.getElementById("batchPanel"),
-        batchChips: document.getElementById("batchChips"),
-        viewCertBtn: document.getElementById("viewCertBtn"),
-        lookupHint: document.getElementById("lookupHint"),
-        certificate: document.getElementById("certificate"),
-        processGrid: document.getElementById("processGrid"),
-        sourcesList: document.getElementById("sourcesList"),
-        disclaimer: document.getElementById("disclaimer"),
-        step1: document.getElementById("step1"),
-        step2: document.getElementById("step2"),
-        step3: document.getElementById("step3"),
-        year: document.getElementById("year"),
-        visualStrip: document.getElementById("visualStrip"),
-      };
-
-      els.year.textContent = String(new Date().getFullYear());
-
-      function statusClass(status) {
-        if (status === "passed") return "passed";
-        if (status === "expired") return "expired";
-        return "failed";
-      }
-
-      function statusLabel(status) {
-        if (status === "passed") return "Passed";
-        if (status === "expired") return "Expired";
-        return "Failed";
-      }
-
-      function updateSteps() {
-        els.step1.className = "studio-step" + (state.productId ? " done" : " active");
-        els.step2.className = "studio-step" + (state.batchNo ? " done" : state.productId ? " active" : "");
-        els.step3.className = "studio-step" + (els.certificate.classList.contains("show") ? " active done" : "");
-      }
-
-      function getProduct(id) {
-        return state.catalog.products.find((p) => p.id === id);
-      }
-
-      function renderProducts(filter = "") {
-        const q = filter.trim().toLowerCase();
-        const list = state.catalog.products.filter((p) => {
-          if (!q) return true;
-          return (
-            p.name.toLowerCase().includes(q) ||
-            p.category.toLowerCase().includes(q) ||
-            p.form.toLowerCase().includes(q)
-          );
-        });
-
-        if (!list.length) {
-          els.productGrid.innerHTML = `<div class="empty">No products match “${filter}”.</div>`;
-          return;
-        }
-
-        els.productGrid.innerHTML = list
-          .map((p) => {
-            const selected = p.id === state.productId ? " selected" : "";
-            const img = p.image
-              ? `<img src="${p.image}" alt="" loading="lazy" width="176" height="176" />`
-              : `<span style="color:#fff;font-family:var(--display);font-weight:700;display:grid;place-items:center;height:100%">${p.name[0]}</span>`;
-            return `
-              <button type="button" class="product-card${selected}" role="option" aria-selected="${p.id === state.productId}" data-id="${p.id}">
-                <span class="swatch" style="--hue:${p.imageHue}" aria-hidden="true">${img}</span>
-                <span class="product-card-body">
-                  <h3>${p.name}</h3>
-                  <p>${p.category} · ${p.form} · ${p.batches.length} batch${p.batches.length > 1 ? "es" : ""}</p>
-                </span>
-                <span class="chev" aria-hidden="true">→</span>
-              </button>
-            `;
-          })
-          .join("");
-      }
-
-      function renderBatches() {
-        const product = getProduct(state.productId);
-        if (!product) {
-          els.batchPanel.classList.remove("show");
-          return;
-        }
-        els.batchPanel.classList.add("show");
-        els.batchChips.innerHTML = product.batches
-          .map((b) => {
-            const selected = b.batchNo === state.batchNo ? " selected" : "";
-            return `
-              <button type="button" class="batch-chip${selected}" role="option" data-batch="${b.batchNo}" aria-selected="${b.batchNo === state.batchNo}">
-                <strong>${b.batchNo}</strong>
-                <span>${statusLabel(b.status)} · ${b.lab} · Exp ${b.exp}</span>
-              </button>
-            `;
-          })
-          .join("");
-
-        els.viewCertBtn.disabled = !state.batchNo;
-        els.lookupHint.textContent = state.batchNo
-          ? "Ready — open the certificate"
-          : "Pick a batch number printed on the pack";
-        updateSteps();
-      }
-
-      function renderCertificate() {
-        const product = getProduct(state.productId);
-        const batch = product?.batches.find((b) => b.batchNo === state.batchNo);
-        if (!product || !batch) {
-          els.certificate.classList.remove("show");
-          els.certificate.innerHTML = "";
-          updateSteps();
-          return;
-        }
-
-        const panels = (batch.panels || [])
-          .map(
-            (panel) => `
-            <div class="panel-block">
-              <h4>${panel.name}</h4>
-              <div class="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Test</th>
-                      <th>Method</th>
-                      <th>Result</th>
-                      <th>Verdict</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${panel.rows
-                      .map(
-                        (r) => `
-                      <tr>
-                        <td>${r.test}</td>
-                        <td>${r.method}</td>
-                        <td>${r.result}</td>
-                        <td class="verdict${r.verdict === "Expired" ? " warn" : ""}">${r.verdict}</td>
-                      </tr>`
-                      )
-                      .join("")}
-                  </tbody>
-                </table>
-              </div>
-            </div>`
-          )
-          .join("");
-
-        const highlights = (batch.highlights || [])
-          .map(
-            (h) => `
-            <div class="hl ${h.tone}">
-              <h4>${h.title}</h4>
-              <p>${h.result}</p>
-            </div>`
-          )
-          .join("");
-
-        els.certificate.innerHTML = `
-          <img class="cert-watermark" src="./assets/graphics/seal.svg" alt="" aria-hidden="true" />
-          <div class="cert-hero-row">
-            <div class="cert-product-shot">
-              <img src="${product.image}" alt="${product.name}" width="280" height="280" />
-            </div>
-            <div>
-              <p class="kicker" style="margin-bottom:0.45rem">Batch certificate</p>
-              <h3 style="font-family:var(--display);font-size:clamp(1.35rem,2.5vw,1.7rem);letter-spacing:-0.02em;color:var(--teal-deep);max-width:20ch">${product.name}</h3>
-            </div>
-            <span class="status-pill ${statusClass(batch.status)}">${statusLabel(batch.status)}</span>
-          </div>
-          <div class="cert-grid">
-            <div class="meta-tile"><span>Batch</span><strong>${batch.batchNo}</strong></div>
-            <div class="meta-tile"><span>Lab</span><strong>${batch.lab}</strong></div>
-            <div class="meta-tile"><span>Manufactured</span><strong>${batch.mfg}</strong></div>
-            <div class="meta-tile"><span>Expires</span><strong>${batch.exp}</strong></div>
-          </div>
-          <div class="highlights">${highlights}</div>
-          ${panels}
-          <div class="cert-foot">
-            <p>
-              Published ${batch.published} · Source:
-              <a href="${batch.sourceUrl}" target="_blank" rel="noopener">${batch.sourceName}</a>
-              ${product.unboxNote ? ` · ${product.unboxNote}` : ""}
-            </p>
-            <a class="btn btn-ghost" href="${batch.sourceUrl}" target="_blank" rel="noopener">Open original report</a>
-          </div>
-        `;
-        els.certificate.classList.add("show");
-        updateSteps();
-        els.certificate.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-
-      function renderStatic() {
-        els.processGrid.innerHTML = state.catalog.process
-          .map(
-            (s) => `
-            <article class="process-card">
-              <div class="thumb">
-                <img src="${s.image}" alt="" loading="lazy" width="700" height="440" />
-              </div>
-              <div class="body">
-                <span class="num">${s.step}</span>
-                <h3>${s.title}</h3>
-                <p>${s.copy}</p>
-              </div>
-            </article>`
-          )
-          .join("");
-
-        if (els.visualStrip && state.catalog.gallery) {
-          els.visualStrip.innerHTML = state.catalog.gallery
-            .map(
-              (g) => `
-              <figure>
-                <img src="${g.src}" alt="${g.alt}" loading="lazy" width="800" height="600" />
-              </figure>`
-            )
-            .join("");
-        }
-
-        els.sourcesList.innerHTML = state.catalog.sources
-          .map(
-            (s) => `
-            <div class="source-row">
-              <strong><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></strong>
-              <span>${s.note}</span>
-            </div>`
-          )
-          .join("");
-
-        els.disclaimer.textContent = state.catalog.brand.disclaimer;
-      }
-
-      els.productGrid.addEventListener("click", (e) => {
-        const card = e.target.closest("[data-id]");
-        if (!card) return;
-        state.productId = card.dataset.id;
-        const product = getProduct(state.productId);
-        state.batchNo = product?.batches.length === 1 ? product.batches[0].batchNo : null;
-        els.certificate.classList.remove("show");
-        els.certificate.innerHTML = "";
-        renderProducts(els.productSearch.value);
-        renderBatches();
-        updateSteps();
-        if (state.batchNo) {
-          els.batchPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-      });
-
-      els.batchChips.addEventListener("click", (e) => {
-        const chip = e.target.closest("[data-batch]");
-        if (!chip) return;
-        state.batchNo = chip.dataset.batch;
-        renderBatches();
-        renderCertificate();
-      });
-
-      els.viewCertBtn.addEventListener("click", () => {
-        renderCertificate();
-      });
-
-      els.productSearch.addEventListener("input", () => {
-        renderProducts(els.productSearch.value);
-      });
-
-      fetch("./data/catalog.json")
-        .then((r) => {
-          if (!r.ok) throw new Error("Failed to load catalog");
-          return r.json();
-        })
-        .then((data) => {
-          state.catalog = data;
-          renderStatic();
-          renderProducts();
-          updateSteps();
-        })
-        .catch((err) => {
-          els.productGrid.innerHTML = `<div class="empty">Could not load catalog (${err.message}).</div>`;
-        });
-    })();
-  </script>
-</body>
-</html>
+.product-seo-card {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .product-seo-card { grid-template-columns: 1fr 1fr; }
+}
+.product-seo-card a {
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  transition: transform 0.25s var(--ease), border-color 0.25s;
+}
+.product-seo-card a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(18, 165, 148, 0.45);
+}
+.product-seo-card img {
+  width: 96px; height: 96px; object-fit: cover;
+}
+.product-seo-card .meta { padding: 0.85rem 0.9rem; }
+.product-seo-card h3 { font-size: 0.92rem; margin-bottom: 0.2rem; }
+.product-seo-card p { font-size: 0.75rem; color: var(--ink-soft); margin: 0; }

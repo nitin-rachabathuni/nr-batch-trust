@@ -17,7 +17,7 @@
         { "label": "Typical serving context", "value": "Sports nutrition" }
       ],
       "unboxNote": "Related Tata 1mg creatine SKUs are publicly discussed by independent raters; this certificate uses Trustified’s published batch TMG25167.",
-      "image": "./assets/products/creatine.jpg",
+      "image": "/assets/products/creatine.jpg",
       "imageHue": 168,
       "batches": [
         {
@@ -58,7 +58,7 @@
         { "label": "Unbox Health context", "value": "Salmon Omega-3 SKUs rated A (claims ~180 mg EPA / 120 mg DHA per capsule on related SKU)" }
       ],
       "unboxNote": "Unbox Health independently rated Tata 1mg Salmon Omega-3 as A for label accuracy context. Batch certificate below is Trustified TMG25286.",
-      "image": "./assets/products/omega3.jpg",
+      "image": "/assets/products/omega3.jpg",
       "imageHue": 200,
       "batches": [
         {
@@ -99,7 +99,7 @@
         { "label": "Spiking screens", "value": "Amino + melamine checks published" }
       ],
       "unboxNote": "Certificate facts from Trustified public report for batch NHPR25513.",
-      "image": "./assets/products/whey.jpg",
+      "image": "/assets/products/whey.jpg",
       "imageHue": 145,
       "batches": [
         {
@@ -148,7 +148,7 @@
         { "label": "Unbox rating (related SKU)", "value": "C — publicly published" }
       ],
       "unboxNote": "Unbox Health rated a related Calcium + D3 Advanced tablets SKU as C. Trustified batch TMG24035 is marked Expired on their listing.",
-      "image": "./assets/products/calcium.jpg",
+      "image": "/assets/products/calcium.jpg",
       "imageHue": 35,
       "batches": [
         {
@@ -185,27 +185,27 @@
       "step": "01",
       "title": "Independent lab",
       "copy": "Batches are screened at accredited third-party labs such as Eurofins — not an in-house rubber stamp.",
-      "image": "./assets/process/microscope.jpg"
+      "image": "/assets/process/microscope.jpg"
     },
     {
       "step": "02",
       "title": "Assay & contaminants",
       "copy": "Macro accuracy, heavy metals, aflatoxins, pesticides, and category-specific checks (e.g. rancidity, amino spiking).",
-      "image": "./assets/process/assay.jpg"
+      "image": "/assets/process/assay.jpg"
     },
     {
       "step": "03",
       "title": "Public certificate",
       "copy": "Results are published with batch number, dates, and lab identity so anyone can verify the bottle in their hand.",
-      "image": "./assets/process/certificate.jpg"
+      "image": "/assets/process/certificate.jpg"
     }
   ],
   "gallery": [
-    { "src": "./assets/hero/lab-bench.jpg", "alt": "Laboratory bench with glassware" },
-    { "src": "./assets/hero/supplements.jpg", "alt": "Supplement capsules arranged on a surface" },
-    { "src": "./assets/hero/capsules-hd.jpg", "alt": "Close-up of pharmaceutical capsules" },
-    { "src": "./assets/process/microscope.jpg", "alt": "Scientist using a microscope" },
-    { "src": "./assets/process/assay.jpg", "alt": "Lab assay and pipette work" }
+    { "src": "/assets/hero/lab-bench.jpg", "alt": "Laboratory bench with glassware" },
+    { "src": "/assets/hero/supplements.jpg", "alt": "Supplement capsules arranged on a surface" },
+    { "src": "/assets/hero/capsules-hd.jpg", "alt": "Close-up of pharmaceutical capsules" },
+    { "src": "/assets/process/microscope.jpg", "alt": "Scientist using a microscope" },
+    { "src": "/assets/process/assay.jpg", "alt": "Lab assay and pipette work" }
   ],
   "sources": [
     {

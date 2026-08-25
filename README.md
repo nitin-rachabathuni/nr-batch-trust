@@ -1,28 +1,34 @@
 # NR Trust Lab — Every Batch Verified
 
-Portfolio demo by **Nitin Rachabathuni**: a polished “look up your batch certificate” experience inspired by healthcare every-batch-tested flows.
+Portfolio demo by **Nitin Rachabathuni**: look up independent batch certificates with SSR + SEO / AEO / GEO.
 
-## Features
+## Live
 
-- Searchable product picker
-- Batch selection with status (Passed / Expired)
-- Interactive on-page certificate (assays, contaminants, source link)
-- Real public batch facts from Trustified (Eurofins) + context from Unbox Health
-- Clear demo disclaimer — not affiliated with Tata 1mg
+- App: https://nr-batch-trust.vercel.app
+- GitHub: https://github.com/nitin-rachabathuni/nr-batch-trust
 
-## Run locally
+## Stack
+
+- **Next.js 15** App Router (SSR via `force-dynamic`)
+- Metadata API · Open Graph · Twitter cards
+- JSON-LD (Organization, WebSite, FAQ, HowTo, Product, ItemList)
+- `sitemap.xml` · `robots.txt` (incl. AI crawlers)
+- Dynamic `/opengraph-image` & `/twitter-image`
+
+## Develop
 
 ```bash
+source ~/.nvm/nvm.sh && nvm use 20
 cd /Users/nitin_m5/Documents/mygit/nr-batch-trust
-python3 -m http.server 5173 --directory public
+npm run dev
 ```
 
-Open http://localhost:5173
+## Build
 
-## Deploy
-
-Static site via Vercel (`vercel.json` routes `public/`).
+```bash
+npm run build && npm start
+```
 
 ## Data
 
-See `public/data/catalog.json` and `docs/superpowers/specs/2026-08-25-nr-batch-trust-design.md`.
+`src/data/catalog.json` — public Trustified / Eurofins batch facts + Unbox Health context.
